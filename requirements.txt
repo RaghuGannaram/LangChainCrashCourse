@@ -1,6 +1,7 @@
 python-dotenv
+pyPDF2
 langchain-core
-langchain-community
 langchain-openai
 langchain-pinecone
 pinecone
+streamlit
