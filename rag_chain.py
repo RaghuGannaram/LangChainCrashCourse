@@ -35,6 +35,7 @@ def configure_streamlit():
 
 def configure_pinecone():
     """Initialize Pinecone with the API key."""
+
     api_key = os.getenv("PINECONE_API_KEY")
     if not api_key:
         raise ValueError("PINECONE_API_KEY environment variable not set.")
@@ -44,7 +45,7 @@ def configure_pinecone():
         raise ValueError("PINECONE_INDEX_NAME environment variable not set.")
 
     pc = Pinecone(api_key=api_key)
-    print("List of Pinecone indexes:", pc.list_indexes().names())
+    print("List of Pinecone indices :", pc.list_indexes().names())
 
     return pc, index_name
 
@@ -134,6 +135,6 @@ def main():
     if user_question:
         retrieve_answer(user_question, embedding, index_name)
 
+
 if __name__ == "__main__":
     main()
-
